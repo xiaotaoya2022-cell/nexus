@@ -198,11 +198,19 @@ export const en: Record<string, string> = {
   'status.nodata': 'No data',
   'status.donutHint': 'Pie + rays',
 
-  // ── Window controls ──
-  'win.minimize': 'Minimize',
-  'win.maximize': 'Maximize',
-  'win.restore': 'Restore',
-  'win.close': 'Close',
+  // ── Window controls (MEMORA unified 3-button bar + Lite Mode hover popover) ──
+  'win.minimize': 'Minimize to Taskbar',
+  'win.maximize': 'Full Workspace View',
+  'win.restore': 'Restore Window Size',
+  'win.close': 'Lite Mode',
+  'win.min.tipTitle': 'Minimize to Taskbar',
+  'win.min.tipSub': 'Keep window on taskbar, ready for instant access',
+  'win.max.tipTitle': 'Full Workspace View',
+  'win.max.tipSub': 'Maximize workspace for broader dashboard and session visibility',
+  'win.restore.tipTitle': 'Restore Window Size',
+  'win.restore.tipSub': 'Restore floating desktop dimensions',
+  'win.lite.tipTitle': 'Lite Mode',
+  'win.lite.tipSub': 'Fold to system tray, automatically frees UI RAM when idle',
 
   // ── Time relative / units ──
   'time.noRecord': 'No record',

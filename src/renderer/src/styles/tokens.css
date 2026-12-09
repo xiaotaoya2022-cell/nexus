@@ -1233,3 +1233,209 @@ html.nx-cursor-global-host input::-webkit-search-cancel-button {
 .style-porcelain button:not(:disabled):not([data-list-row]):not([data-no-press]):active {
   transform: scale(0.97);
 }
+
+/* ── 右上角统一自绘窗口控制三键与轻量模式悬浮气泡（移植自 MEMORA）── */
+.nx-win-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 2px;
+  padding-left: 6px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+
+@media (min-width: 1280px) {
+  .nx-win-controls {
+    gap: 5px;
+    margin-left: 4px;
+    padding-left: 9px;
+  }
+}
+
+.nx-win-ctrl-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.12s ease;
+}
+
+@media (min-width: 1280px) {
+  .nx-win-ctrl-btn {
+    width: 31px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .nx-win-ctrl-btn {
+    width: 34px;
+  }
+}
+
+.nx-win-ctrl-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nx-win-ctrl-btn:hover {
+  background: rgba(59, 130, 246, 0.22);
+  border-color: rgba(147, 197, 253, 0.36);
+  color: #ffffff;
+}
+
+.nx-win-ctrl-btn:active {
+  transform: scale(0.92);
+}
+
+.nx-win-ctrl-min:hover {
+  background: rgba(14, 165, 233, 0.22);
+  border-color: rgba(125, 211, 252, 0.42);
+  color: #bae6fd;
+}
+
+.nx-win-ctrl-max:hover {
+  background: rgba(99, 102, 241, 0.24);
+  border-color: rgba(165, 180, 252, 0.42);
+  color: #e0e7ff;
+}
+
+.nx-win-lite-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nx-win-ctrl-lite {
+  color: #a7f3d0;
+  border-color: rgba(16, 185, 129, 0.22);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.nx-win-ctrl-lite:hover {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(37, 99, 235, 0.26));
+  border-color: rgba(110, 231, 183, 0.44);
+  color: #6ee7b7;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.2);
+}
+
+/* Nexus Studio 浅色顶栏适配 */
+.style-nexus.theme-light .nx-win-controls {
+  border-left-color: rgba(15, 23, 42, 0.14);
+}
+
+.style-nexus.theme-light .nx-win-ctrl-btn {
+  border-color: rgba(15, 23, 42, 0.12);
+  background: rgba(15, 23, 42, 0.04);
+  color: #334155;
+}
+
+.style-nexus.theme-light .nx-win-ctrl-min:hover {
+  background: rgba(14, 165, 233, 0.15);
+  border-color: rgba(2, 132, 199, 0.35);
+  color: #0369a1;
+}
+
+.style-nexus.theme-light .nx-win-ctrl-max:hover {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(79, 70, 229, 0.35);
+  color: #4338ca;
+}
+
+.style-nexus.theme-light .nx-win-ctrl-lite {
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.style-nexus.theme-light .nx-win-ctrl-lite:hover {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(37, 99, 235, 0.18));
+  border-color: rgba(5, 150, 105, 0.5);
+  color: #065f46;
+}
+
+.nx-win-lite-tip {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: max-content;
+  max-width: 260px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.96);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.96);
+  transform-origin: top right;
+  transition:
+    opacity 0.16s ease,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 200;
+  text-align: left;
+  white-space: normal;
+}
+
+.nx-win-lite-wrap:hover .nx-win-lite-tip,
+.nx-win-ctrl-btn:focus-visible + .nx-win-lite-tip {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.nx-win-lite-tip-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-bottom: 2px;
+}
+
+.nx-win-ctrl-lite + .nx-win-lite-tip .nx-win-lite-tip-title {
+  color: #6ee7b7;
+}
+
+.nx-win-lite-tip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
+  flex-shrink: 0;
+}
+
+.nx-win-lite-tip-dot.dot-sky {
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.75);
+}
+
+.nx-win-lite-tip-dot.dot-indigo {
+  background: #818cf8;
+  box-shadow: 0 0 8px rgba(129, 140, 248, 0.75);
+}
+
+.nx-win-lite-tip-sub {
+  font-size: 11px;
+  color: #cbd5e1;
+  line-height: 1.4;
+}

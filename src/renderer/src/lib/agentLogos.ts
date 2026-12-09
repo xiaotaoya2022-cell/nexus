@@ -10,6 +10,7 @@ import antigravity from '@renderer/assets/agent-logos/antigravity.png'
 import cursor from '@renderer/assets/agent-logos/cursor.png'
 import opencode from '@renderer/assets/agent-logos/opencode.png'
 import qoder from '@renderer/assets/agent-logos/qoder.png'
+import doubao from '@renderer/assets/agent-logos/doubao.png'
 import zcode from '@renderer/assets/agent-logos/zcode.png'
 import workbuddySvg from '@renderer/assets/agent-logos/workbuddy.svg'
 import reasonixSvg from '@renderer/assets/agent-logos/reasonix.svg'
@@ -30,6 +31,7 @@ export const AGENT_LOGOS: Record<string, string> = {
   cursor,
   opencode,
   qoder,
+  doubao,
   trae,
   workbuddy: workbuddySvg,
   reasonix: reasonixSvg,

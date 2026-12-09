@@ -54,6 +54,31 @@ let trayAppearance: TrayAppearanceController | null = null
 let isQuitting = false
 let closeToTrayCheck: (() => boolean) | null = null
 let onTrayStateRefresh: (() => void) | null = null
+let liteHibernateTimer: NodeJS.Timeout | null = null
+
+/** 轻量模式闲置 18s 后销毁 BrowserWindow 渲染进程以释放 UI 内存（与 MEMORA dashHibernateIdleMS 对齐） */
+const LITE_HIBERNATE_IDLE_MS = 18_000
+
+function clearLiteHibernate(): void {
+  if (liteHibernateTimer) {
+    clearTimeout(liteHibernateTimer)
+    liteHibernateTimer = null
+  }
+}
+
+function scheduleLiteHibernate(): void {
+  clearLiteHibernate()
+  liteHibernateTimer = setTimeout(() => {
+    liteHibernateTimer = null
+    if (!isQuitting && mainWindow && !mainWindow.isDestroyed() && !mainWindow.isVisible()) {
+      const win = mainWindow
+      mainWindow = null
+      win.destroy()
+      onTrayStateRefresh?.()
+      logger.info('window.lite_hibernated')
+    }
+  }, LITE_HIBERNATE_IDLE_MS)
+}
 
 /**
  * 一次性迁移（蓝队 F4）：旧版 codex 适配器用畸形文件名回退 id 落库，
@@ -130,17 +155,38 @@ function createWindow(): void {
   mainWindow.on('maximize', () => broadcastMaximizeState(mainWindow, true))
   mainWindow.on('unmaximize', () => broadcastMaximizeState(mainWindow, false))
   mainWindow.once('ready-to-show', () => mainWindow?.show())
-  mainWindow.on('show', () => onTrayStateRefresh?.())
-  mainWindow.on('hide', () => onTrayStateRefresh?.())
+  mainWindow.on('show', () => {
+    clearLiteHibernate()
+    onTrayStateRefresh?.()
+  })
+  mainWindow.on('hide', () => {
+    scheduleLiteHibernate()
+    onTrayStateRefresh?.()
+  })
   mainWindow.on('close', (e) => {
     if (!isQuitting && !process.env.NEXUS_CAPTURE && tray && closeToTrayCheck?.()) {
       e.preventDefault()
       mainWindow?.hide()
+      scheduleLiteHibernate()
       onTrayStateRefresh?.()
     }
   })
   mainWindow.on('closed', () => {
+    clearLiteHibernate()
     mainWindow = null
+  })
+  mainWindow.webContents.on('did-finish-load', () => {
+    broadcastSyncProgress(
+      mainWindow,
+      sync?.getStatus() ?? {
+        phase: 'idle',
+        agent: null,
+        message: '',
+        startedAt: 0,
+        finishedAt: null,
+        results: []
+      }
+    )
   })
   // 诊断辅助：NEXUS_DEBUG=1 时转发渲染进程控制台与加载错误到主进程 stdout
   if (process.env.NEXUS_DEBUG) {
@@ -215,10 +261,13 @@ if (!headlessMode) {
     app.quit()
   } else {
     app.on('second-instance', () => {
-      if (mainWindow) {
-        if (mainWindow.isMinimized()) mainWindow.restore()
-        mainWindow.focus()
+      if (!mainWindow) {
+        createWindow()
+        return
       }
+      if (mainWindow.isMinimized()) mainWindow.restore()
+      if (!mainWindow.isVisible()) mainWindow.show()
+      mainWindow.focus()
     })
   }
 }
@@ -578,9 +627,6 @@ app.whenReady()
 
   createWindow()
   sync.startBackgroundLoop()
-  mainWindow?.webContents.on('did-finish-load', () => {
-    broadcastSyncProgress(mainWindow, sync?.getStatus() ?? { phase: 'idle', agent: null, message: '', startedAt: 0, finishedAt: null, results: [] })
-  })
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()
@@ -598,11 +644,14 @@ app.whenReady()
   })
 
 app.on('window-all-closed', () => {
+  // 轻量模式休眠释放渲染进程窗口时，主进程与托盘继续常驻后台
+  if (!isQuitting && tray && (closeToTrayCheck?.() ?? true)) return
   if (process.platform !== 'darwin') app.quit()
 })
 
 app.on('before-quit', () => {
   isQuitting = true
+  clearLiteHibernate()
   try {
     trayAppearance?.dispose()
     trayAppearance = null

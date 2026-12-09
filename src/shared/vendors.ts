@@ -42,6 +42,7 @@ export const AGENT_VENDOR: Record<string, string> = {
   'claude-code': 'anthropic',
   cursor: 'cursor',
   qoder: 'alibaba',
+  doubao: 'bytedance',
   trae: 'bytedance',
   'gemini-cli': 'google',
   qwen: 'alibaba',

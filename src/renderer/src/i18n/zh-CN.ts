@@ -194,11 +194,19 @@ export const zhCN: Record<string, string> = {
   'status.nodata': '无数据',
   'status.donutHint': '圆+射线',
 
-  // ── 窗口控制 ──
-  'win.minimize': '最小化',
-  'win.maximize': '最大化',
-  'win.restore': '向下还原',
-  'win.close': '关闭',
+  // ── 窗口控制（MEMORA 统一三键 + 轻量模式悬浮气泡）──
+  'win.minimize': '收起至任务栏',
+  'win.maximize': '全屏展开视图',
+  'win.restore': '还原窗口尺寸',
+  'win.close': '轻量模式',
+  'win.min.tipTitle': '收起至任务栏',
+  'win.min.tipSub': '最小化窗口至底部任务栏，保持主界面常驻就绪',
+  'win.max.tipTitle': '全屏展开视图',
+  'win.max.tipSub': '最大化展开工作区，获得更充裕的看板与会话视野',
+  'win.restore.tipTitle': '还原窗口尺寸',
+  'win.restore.tipSub': '恢复默认悬浮桌面尺寸',
+  'win.lite.tipTitle': '轻量模式',
+  'win.lite.tipSub': '收起主窗至系统托盘，闲置自动释放界面内存',
 
   // ── 时间相对/单位 ──
   'time.noRecord': '无记录',

@@ -9,7 +9,7 @@
   </p>
   <p>
     <img src="https://img.shields.io/badge/license-MIT-green" alt="license"/>
-    <img src="https://img.shields.io/badge/version-v0.2.47-blue" alt="version"/>
+    <img src="https://img.shields.io/badge/version-v0.2.48-blue" alt="version"/>
     <img src="https://img.shields.io/badge/platform-Windows-lightgrey" alt="platform"/>
     <img src="https://img.shields.io/badge/privacy-100%25%20Local-success" alt="privacy"/>
   </p>
@@ -107,6 +107,7 @@ Nexus bridges three critical gaps left unaddressed by existing market solutions:
 | DeepSeek Official Platform | Usage API rolling historical traversal | Exact (matches official dashboard) |
 | Cursor | Local `state.vscdb` credentials import + official `usage-summary` cloud quota (truthful session expiry alerts) | Exact Quota (tokens not cached locally by vendor) |
 | Qoder | `~/.qoder*/projects` local `.jsonl` + `main.sqlite` (real usage when present, turn-based estimate fallback) + cloud quota | Exact Quota / Local Hybrid |
+| DoubaoWork | `coding/snapshot/*.json` tool/workspace snapshots + IndexedDB LevelDB (Snappy-decoded `context_window_usage`, `inner_log_id`, model & sessions) | Measured Window / Local Hybrid |
 | Trae | Local installation detection + quota adapter placeholder | Installation state only |
 
 See `docs/research/agent-datasource-report.md` for baseline architectural research.
@@ -121,7 +122,7 @@ See `docs/research/agent-datasource-report.md` for baseline architectural resear
 - ✅ **v0.2.39–42** —— Nexus Mesh distributed compute mesh + multi-format Export Center + global scrollbar and cursor fixes.
 - ✅ **v2** —— Remote access (LAN WS pairing, token-less auth) + Android APK + Tailscale embedded engine (tsnet) + Account Quota Engine (Codex / CodeBuddy CN / WorkBuddy / Qoder OAuth + threshold alerts + DPAPI chain) + VPN packaging (`libwg-go.so`).
 - ✅ **v0.2.44–46** —— Porcelain theme overhaul (MEMORA Design Language) + multi-DPI / taskbar-adaptive tray icons + unified 13.5px/18px typography mean + full-theme AA+ contrast polish + cursor watchdog + Mesh SSRF guard.
-- ✅ **v0.2.47** —— Expandable panel contrast isolation (Settings/Export/Quota popovers) + topbar single-line responsive layout & brand contrast.
+- ✅ **v0.2.47–48** —— Expandable panel contrast isolation & single-line topbar layout + SurePoint adaptive presentation pointer + MEMORA Lite Mode (18s idle UI memory release) + DoubaoWork adapter + English README.
 
 ### Upcoming
 

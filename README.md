@@ -9,7 +9,7 @@
   </p>
   <p>
     <img src="https://img.shields.io/badge/license-MIT-green" alt="license"/>
-    <img src="https://img.shields.io/badge/version-v0.2.47-blue" alt="version"/>
+    <img src="https://img.shields.io/badge/version-v0.2.48-blue" alt="version"/>
     <img src="https://img.shields.io/badge/platform-Windows-lightgrey" alt="platform"/>
     <img src="https://img.shields.io/badge/privacy-纯本地-success" alt="privacy"/>
   </p>
@@ -107,6 +107,7 @@ Nexus 补上了市面上工具没做的三件事：
 | DeepSeek 官方平台 | usage API 全历史分段滚动回溯 | 精确（与官网对账一致） |
 | Cursor | 本地 state.vscdb 凭据导入 + 官方 usage-summary 云端配额（会话过期等真实状态如实提示） | 额度精确（token 级官方不下发本地） |
 | Qoder | `~/.qoder*/projects` 本地 `.jsonl` + `main.sqlite`（有原始 usage 取实值，无则按轮次估算）+ 设备码云端配额 | 额度精确 / 本地混合 |
+| 豆包工作（DoubaoWork） | `coding/snapshot/*.json` 工具与工作区快照 + IndexedDB LevelDB（Snappy 解压 `context_window_usage` / `inner_log_id` / 模型与会话） | 实测窗口 / 本地混合 |
 | Trae | 本地安装感知 + 配额适配器占位（待移植，无数据时保持空态） | 仅感知安装状态 |
 
 详见 `docs/research/agent-datasource-report.md`（2026-09-24 初版基线调研；Antigravity 本地元数据与 Cursor / Qoder 配额等已在后续版本补齐）。
@@ -121,6 +122,7 @@ Nexus 补上了市面上工具没做的三件事：
 - ✅ **v0.2.39–42** —— Nexus Mesh 算力组网 + 多格式导出中心 + 全局滚动条 / 光标修复
 - ✅ **v2** —— 远程访问（局域网 WS 配对，令牌永不上线）+ Android apk + Tailscale 内嵌引擎（tsnet）+ 账号配额引擎（Codex / CodeBuddy CN / WorkBuddy / Qoder OAuth + 告警阈值 + DPAPI 链）+ VPN 内嵌入包（libwg-go.so）
 - ✅ **v0.2.44–46** —— Porcelain 瓷昼主题重做（MEMORA 设计语言）+ 托盘多 DPI / 任务栏明暗自适应锐化 + 双风格字号均值统一（13.5px / 18px）与全主题对比度强化 + 刷新鼠标可用性根治 + Mesh SSRF 门禁
+- ✅ **v0.2.47–48** —— 浮层对比度隔离与顶栏单行布局修复 + SurePoint 自适应表现光标 + 复用 MEMORA 轻量模式（18s 闲置释放 UI 内存）+ 新增豆包工作（DoubaoWork）适配器 + 中英双语 README
 
 ### 待办
 

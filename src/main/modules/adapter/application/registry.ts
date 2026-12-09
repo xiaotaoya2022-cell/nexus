@@ -22,6 +22,7 @@ import { ClineAdapter, KiloCodeAdapter, RooCodeAdapter } from '../infrastructure
 import { GeminiCliAdapter } from '../infrastructure/gemini-cli'
 import { QwenAdapter } from '../infrastructure/qwen'
 import { QoderAdapter } from '../infrastructure/qoder'
+import { DoubaoAdapter } from '../infrastructure/doubao'
 
 export function createAdapters(store: StoreWriter): AgentAdapter[] {
   return [
@@ -35,6 +36,7 @@ export function createAdapters(store: StoreWriter): AgentAdapter[] {
     new OpencodeAdapter(store),
     new WorkBuddyAdapter(store),
     new QoderAdapter(store),
+    new DoubaoAdapter(store),
     new MimoAdapter(store),
     new MuseAdapter(store),
     new ClineAdapter(store),
