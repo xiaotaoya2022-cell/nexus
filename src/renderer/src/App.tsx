@@ -295,6 +295,17 @@ export default function App(): JSX.Element {
   }
 
   const totalTokens = data?.overview.totals.total ?? 0
+  const globalTotalCacheRef = useRef<{ scope: string; total: number } | null>(null)
+  const sidebarScopeKey = `${range}:${customRange?.start ?? ''}:${customRange?.end ?? ''}:${selectedNodeId ?? 'all'}`
+  if (!agent && !selectedProjectDir && data) {
+    globalTotalCacheRef.current = { scope: sidebarScopeKey, total: data.overview.totals.total }
+  }
+  const allAgentsTotal =
+    !agent && !selectedProjectDir && data
+      ? data.overview.totals.total
+      : globalTotalCacheRef.current?.scope === sidebarScopeKey
+        ? globalTotalCacheRef.current.total
+        : undefined
 
   const { histTokens, histLastActive } = useMemo(() => {
     if (agent) {
@@ -911,7 +922,11 @@ export default function App(): JSX.Element {
           />
         ) : (
           <>
-            <AgentSidebar agents={agents} lastSyncAt={sync.finishedAt} />
+            <AgentSidebar
+              agents={agents}
+              lastSyncAt={sync.finishedAt}
+              allAgentsTotal={allAgentsTotal}
+            />
 
             <SpotlightGroup
               as="main"

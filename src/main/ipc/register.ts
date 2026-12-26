@@ -245,6 +245,10 @@ function buildAgentInfos(
         ? deps.cockpit.noteFor()
         : null
     let note = cockpitNote ?? (detected ? meta.note : null)
+    // 豆包工作：云端按「额度点」计费、官方不提供 token 级计量；本地只采真实模型名、工具调用与实测上下文窗口
+    if (!isRemoteOnly && id === 'doubao' && detected && !note) {
+      note = '云端按额度计费 · 本地采真实模型/工具/实测上下文'
+    }
     // ZCode：多开实例感知仅针对包含本机节点的视图
     if (!isRemoteOnly && id === 'zcode') {
       try {

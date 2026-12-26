@@ -9,7 +9,7 @@
   </p>
   <p>
     <img src="https://img.shields.io/badge/license-MIT-green" alt="license"/>
-    <img src="https://img.shields.io/badge/version-v0.2.48-blue" alt="version"/>
+    <img src="https://img.shields.io/badge/version-v0.2.49-blue" alt="version"/>
     <img src="https://img.shields.io/badge/platform-Windows-lightgrey" alt="platform"/>
     <img src="https://img.shields.io/badge/privacy-100%25%20Local-success" alt="privacy"/>
   </p>
@@ -59,7 +59,7 @@ Nexus bridges three critical gaps left unaddressed by existing market solutions:
 
 | Dimension | CLI Aggregators | Official Web Dashboards | **Nexus** |
 | --- | --- | --- | --- |
-| **Agent Coverage** | Mostly single-ecosystem | Isolated vendor silos | **19 Agents unified** (17 local parsers + 2 install probes / 10 platform quota integrations), full Chinese ecosystem coverage |
+| **Agent Coverage** | Mostly single-ecosystem | Isolated vendor silos | **21 Agents unified** (19 local parsers + 2 install probes / 10 platform quota integrations), full Chinese ecosystem coverage |
 | **History Retention** | Bound by agent disk retention (rolling ~30 days) | Cloud retention only | **Permanent snapshot-style local history** |
 | **Form Factor** | Terminal / requires server deploy | Web browser | **Windows Installer / Portable single EXE + Android QR companion** (no browser/server required) |
 | **Cost Perspective** | Public API list-price estimation | Platform billing invoice | **Equivalent estimation (clearly marked) + Official bill reconciliation** |
@@ -98,6 +98,7 @@ Nexus bridges three critical gaps left unaddressed by existing market solutions:
 | WorkBuddy | `~/.workbuddy-ai` transcripts + traces + local DB + cloud quotas/bills | Exact |
 | Reasonix | Daily stats jsonl | Exact |
 | OpenCode | `opencode.db` | Exact |
+| FreeCode | `~/.freecode/native/data/opencode/opencode.db` (bundled opencode v2 event DB: `session_message` per-request usage incl. compaction requests + `session_part` tool calls + `kv` funded-models display names) | Exact |
 | DSH (DeepSeek Harness) | Multi-frame zstd session archives unpacked frame-by-frame (per-model breakdown & compressed context) | Exact |
 | MiMo Code (Xiaomi) | `~/.local/share/mimocode/mimocode.db` (OpenCode isomorphic SQLite, per-message tokens + cost) | Exact |
 | Muse Code (Meta) | `~/.local/share/muse/sessions/**/session.jsonl` (per-request usage events, normalized subset) | Exact |
@@ -107,7 +108,7 @@ Nexus bridges three critical gaps left unaddressed by existing market solutions:
 | DeepSeek Official Platform | Usage API rolling historical traversal | Exact (matches official dashboard) |
 | Cursor | Local `state.vscdb` credentials import + official `usage-summary` cloud quota (truthful session expiry alerts) | Exact Quota (tokens not cached locally by vendor) |
 | Qoder | `~/.qoder*/projects` local `.jsonl` + `main.sqlite` (real usage when present, turn-based estimate fallback) + cloud quota | Exact Quota / Local Hybrid |
-| DoubaoWork | `coding/snapshot/*.json` tool/workspace snapshots + IndexedDB LevelDB (Snappy-decoded `context_window_usage`, `inner_log_id`, model & sessions) | Measured Window / Local Hybrid |
+| DoubaoWork | `coding/snapshot/*.json` tool/workspace snapshots + all Doubao IndexedDBs (measured `context_window_usage`, `inner_log_id`, sessions) + `saman_frontend` logs (real model display names such as DeepSeek V4.1 Flash / Kimi K3.1 Pro / Seedream 5.5, tool calls, section titles) | Measured Window (credit-based billing, no per-request tokens) / Local Hybrid |
 | Trae | Local installation detection + quota adapter placeholder | Installation state only |
 
 See `docs/research/agent-datasource-report.md` for baseline architectural research.
@@ -123,6 +124,7 @@ See `docs/research/agent-datasource-report.md` for baseline architectural resear
 - ✅ **v2** —— Remote access (LAN WS pairing, token-less auth) + Android APK + Tailscale embedded engine (tsnet) + Account Quota Engine (Codex / CodeBuddy CN / WorkBuddy / Qoder OAuth + threshold alerts + DPAPI chain) + VPN packaging (`libwg-go.so`).
 - ✅ **v0.2.44–46** —— Porcelain theme overhaul (MEMORA Design Language) + multi-DPI / taskbar-adaptive tray icons + unified 13.5px/18px typography mean + full-theme AA+ contrast polish + cursor watchdog + Mesh SSRF guard.
 - ✅ **v0.2.47–48** —— Expandable panel contrast isolation & single-line topbar layout + SurePoint adaptive presentation pointer + MEMORA Lite Mode (18s idle UI memory release) + DoubaoWork adapter + English README.
+- ✅ **v0.2.49** —— FreeCode adapter (bundled opencode v2 engine: assistant + compaction per-request usage reconciled against session aggregates, tool calls, funded-models display names) + DoubaoWork adapter v3 (official model_name display names from logs, all-IndexedDB measured context windows, bogus 4200/1200 tokens & doubao-work pseudo-model removed) + sidebar all-agents total fix.
 
 ### Upcoming
 

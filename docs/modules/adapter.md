@@ -22,6 +22,7 @@
 | antigravity | `~/.gemini/antigravity/conversation_summaries.db`（会话）+ `~/.antigravity_cockpit/codex_local_access_logs.sqlite` 的 `request_logs`（token，本机暂 0 行） | input 不含 cached | `last_modified_time` / `rowid` 游标 |
 | claude-code | `~/.claude/projects/**/*.jsonl`（`message.usage`） | input 不含缓存 | 文件 offset + dedupe `claude:ln:{file}:{uuid}` |
 | codebuddy | `$APPDATA/CodeBuddy CN/codebuddy-sessions.vscdb` 的 `ItemTable`（仅会话元数据，无 token） | — | 全量 upsert 幂等 |
+| freecode | `~/.freecode/native/data/opencode/opencode.db` 的 `session_v2` / `session_message`（assistant + compaction 均计）/ `session_part`（tool）/ `kv`（funded-models 模型名映射） | 与 opencode 同构：input 不含缓存，cache 读写与 reasoning 单列 | dbStamp（主库 + WAL）门控 + 全量 dedupe `freecode:msg:{id}`；tool 按 `time_created` 游标 `freecode:tool:{session}:{call_id}` |
 
 - `util.ts`：`openReadonlyDb`（readOnly: true）、`readJsonlIncremental`（Buffer 级 \n 切分，offset 只推进到完整行尾，半行下次重读）、`parseTimestampMs`（秒/毫秒/微秒/ISO 容错）、`collectFiles`、`tableColumns/tableExists`（schema 探测，ZCode 版本演进时自动适配列）。
 

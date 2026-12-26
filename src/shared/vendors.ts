@@ -24,6 +24,7 @@ export const VENDORS: Record<string, VendorMeta> = {
   cline: { id: 'cline', label: 'Cline', color: '#3B82F6', initial: 'C' },
   roo: { id: 'roo', label: 'Roo Code', color: '#6366F1', initial: 'R' },
   kilo: { id: 'kilo', label: 'Kilo Code', color: '#F97316', initial: 'K' },
+  freecode: { id: 'freecode', label: 'FreeCode', color: '#F04C78', initial: 'F' },
   oss: { id: 'oss', label: '开源', color: '#2EA043', initial: '开' }
 }
 
@@ -34,6 +35,7 @@ export const AGENT_VENDOR: Record<string, string> = {
   dsh: 'deepseek',
   codex: 'openai',
   opencode: 'oss',
+  freecode: 'freecode',
   mimo: 'xiaomi',
   muse: 'meta',
   workbuddy: 'tencent',

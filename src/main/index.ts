@@ -94,6 +94,21 @@ function remigrateCodexIfFlagged(store: NexusStore): void {
   logger.info('migration.codex_remigrated')
 }
 
+/**
+ * 一次性迁移（豆包工作 v3）：旧版适配器未解压 SSTable `.ldb` 块、未解码 UTF-16LE、
+ * context_window_usage 正则 100% 失效，且写入了 4200/1200 假 token 与 doubao-work 伪模型名。
+ * v3 重写模型口径（日志官方展示名）与全 IndexedDB 扫描，清空旧脏行后由新版适配器重同步。
+ */
+function remigrateDoubaoIfFlagged(store: NexusStore): void {
+  if (store.getSetting('doubaoRemigratedV3') === '1') return
+  store.db.prepare("DELETE FROM usage_records WHERE agent = 'doubao'").run()
+  store.db.prepare("DELETE FROM sessions WHERE agent = 'doubao'").run()
+  store.db.prepare("DELETE FROM tool_calls WHERE agent = 'doubao'").run()
+  store.db.prepare("DELETE FROM sync_state WHERE agent = 'doubao'").run()
+  store.setSetting('doubaoRemigratedV3', '1')
+  logger.info('migration.doubao_remigrated')
+}
+
 /** 兜底托盘图标（16×16 圆角品牌蓝方块）：资源全部缺失时也绝不让托盘空白 */
 const FALLBACK_TRAY_ICON_DATA_URL =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMklEQVR4nGNgQAOqya//48Po6onWiNcgUjVjGEKRAeRqhhsyasCwMGDgUyJVMhMl2RkAiYkj35g9KRcAAAAASUVORK5CYII='
@@ -308,6 +323,7 @@ app.whenReady()
   store = new NexusStore(dbPath)
   logger.info('store.ready', { dbPath })
   remigrateCodexIfFlagged(store)
+  remigrateDoubaoIfFlagged(store)
 
   const identity = new NodeIdentityService(store)
 

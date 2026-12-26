@@ -15,6 +15,7 @@ import { CodeBuddyAdapter } from '../infrastructure/codebuddy'
 import { DshAdapter } from '../infrastructure/dsh'
 import { ReasonixAdapter } from '../infrastructure/reasonix'
 import { OpencodeAdapter } from '../infrastructure/opencode'
+import { FreecodeAdapter } from '../infrastructure/freecode'
 import { WorkBuddyAdapter } from '../infrastructure/workbuddy'
 import { MimoAdapter } from '../infrastructure/mimo'
 import { MuseAdapter } from '../infrastructure/muse'
@@ -34,6 +35,7 @@ export function createAdapters(store: StoreWriter): AgentAdapter[] {
     new DshAdapter(store),
     new ReasonixAdapter(store),
     new OpencodeAdapter(store),
+    new FreecodeAdapter(store),
     new WorkBuddyAdapter(store),
     new QoderAdapter(store),
     new DoubaoAdapter(store),

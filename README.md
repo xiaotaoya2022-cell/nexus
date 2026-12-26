@@ -9,7 +9,7 @@
   </p>
   <p>
     <img src="https://img.shields.io/badge/license-MIT-green" alt="license"/>
-    <img src="https://img.shields.io/badge/version-v0.2.48-blue" alt="version"/>
+    <img src="https://img.shields.io/badge/version-v0.2.49-blue" alt="version"/>
     <img src="https://img.shields.io/badge/platform-Windows-lightgrey" alt="platform"/>
     <img src="https://img.shields.io/badge/privacy-纯本地-success" alt="privacy"/>
   </p>
@@ -59,7 +59,7 @@ Nexus 补上了市面上工具没做的三件事：
 
 | 维度 | CLI 统计工具 | 各 Agent 官方仪表盘 | **Nexus** |
 | --- | --- | --- | --- |
-| Agent 覆盖 | 多聚焦单一生态 | 各家只看自己 | **19 个 Agent 统一看板**（17 个本地解析适配器 + 2 个安装感知 / 10 平台配额集成），中国系全覆盖 |
+| Agent 覆盖 | 多聚焦单一生态 | 各家只看自己 | **21 个 Agent 统一看板**（19 个本地解析适配器 + 2 个安装感知 / 10 平台配额集成），中国系全覆盖 |
 | 历史留存 | 依赖 Agent 本地数据（30 天滚动，过时不候） | 云端留存 | **快照式永久本地历史** |
 | 形态 | 命令行 / 需部署 | 网页 | **Windows 安装包 / 单 exe 便携版 + Android 扫码伴侣**（桌面端无后端无浏览器） |
 | 成本视角 | API 牌价估算 | 平台账单 | **等效估算（明确标注）+ 官方账单对账** |
@@ -98,6 +98,7 @@ Nexus 补上了市面上工具没做的三件事：
 | WorkBuddy | `~/.workbuddy-ai` 转录 + traces + 本地库 + 云端配额/账单 | 精确 |
 | Reasonix | stats 每日 jsonl | 精确 |
 | OpenCode | `opencode.db` | 精确 |
+| FreeCode | `~/.freecode/native/data/opencode/opencode.db`（内置 opencode v2 事件库：`session_message` 逐请求 usage 含 compaction 上下文压缩请求 + `session_part` 工具调用 + `kv` funded-models 模型名映射） | 精确 |
 | DSH（DeepSeek Harness） | 会话多帧 zstd 档案逐帧解压（含 per-model 细分与压缩上下文用量） | 精确 |
 | MiMo Code（小米） | `~/.local/share/mimocode/mimocode.db`（OpenCode 同构 SQLite，逐消息 token + 成本，兼容渠道分库） | 精确 |
 | Muse Code（Meta） | `~/.local/share/muse/sessions/**/session.jsonl`（逐请求 usage 事件，子集口径归一） | 精确 |
@@ -107,7 +108,7 @@ Nexus 补上了市面上工具没做的三件事：
 | DeepSeek 官方平台 | usage API 全历史分段滚动回溯 | 精确（与官网对账一致） |
 | Cursor | 本地 state.vscdb 凭据导入 + 官方 usage-summary 云端配额（会话过期等真实状态如实提示） | 额度精确（token 级官方不下发本地） |
 | Qoder | `~/.qoder*/projects` 本地 `.jsonl` + `main.sqlite`（有原始 usage 取实值，无则按轮次估算）+ 设备码云端配额 | 额度精确 / 本地混合 |
-| 豆包工作（DoubaoWork） | `coding/snapshot/*.json` 工具与工作区快照 + IndexedDB LevelDB（Snappy 解压 `context_window_usage` / `inner_log_id` / 模型与会话） | 实测窗口 / 本地混合 |
+| 豆包工作（DoubaoWork） | `coding/snapshot/*.json` 工具与工作区快照 + 全部豆包 IndexedDB（实测 `context_window_usage` 上下文窗口 / `inner_log_id` / 会话） + `saman_frontend` 日志（真实调用模型展示名如 DeepSeek V4.1 Flash / Kimi K3.1 Pro / Seedream 5.5、工具调用、会话小节名） | 实测窗口（云端按额度点计费，无逐请求 token）/ 本地混合 |
 | Trae | 本地安装感知 + 配额适配器占位（待移植，无数据时保持空态） | 仅感知安装状态 |
 
 详见 `docs/research/agent-datasource-report.md`（2026-09-24 初版基线调研；Antigravity 本地元数据与 Cursor / Qoder 配额等已在后续版本补齐）。
@@ -123,6 +124,7 @@ Nexus 补上了市面上工具没做的三件事：
 - ✅ **v2** —— 远程访问（局域网 WS 配对，令牌永不上线）+ Android apk + Tailscale 内嵌引擎（tsnet）+ 账号配额引擎（Codex / CodeBuddy CN / WorkBuddy / Qoder OAuth + 告警阈值 + DPAPI 链）+ VPN 内嵌入包（libwg-go.so）
 - ✅ **v0.2.44–46** —— Porcelain 瓷昼主题重做（MEMORA 设计语言）+ 托盘多 DPI / 任务栏明暗自适应锐化 + 双风格字号均值统一（13.5px / 18px）与全主题对比度强化 + 刷新鼠标可用性根治 + Mesh SSRF 门禁
 - ✅ **v0.2.47–48** —— 浮层对比度隔离与顶栏单行布局修复 + SurePoint 自适应表现光标 + 复用 MEMORA 轻量模式（18s 闲置释放 UI 内存）+ 新增豆包工作（DoubaoWork）适配器 + 中英双语 README
+- ✅ **v0.2.49** —— 新增 FreeCode 适配器（内置 opencode v2 引擎：assistant + compaction 逐请求 usage 与聚合列严格对账 / 工具调用 / funded-models 真实模型名）+ 豆包工作适配器 v3（日志官方 model_name 展示名、全 IndexedDB 实测上下文窗口、清除 4200/1200 假 token 与 doubao-work 伪模型）+ 侧栏全量 Token 口径修复
 
 ### 待办
 

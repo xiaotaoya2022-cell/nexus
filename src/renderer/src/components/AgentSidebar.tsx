@@ -30,10 +30,12 @@ function loadView(): SidebarView {
 
 export function AgentSidebar({
   agents,
-  lastSyncAt
+  lastSyncAt,
+  allAgentsTotal
 }: {
   agents: AgentInfo[]
   lastSyncAt: number | null
+  allAgentsTotal?: number
 }): JSX.Element {
   useLang() // 语言切换时重渲染侧栏
   const agent = useUi((s) => s.agent)
@@ -49,7 +51,8 @@ export function AgentSidebar({
   const [view, setView] = useState<SidebarView>(loadView)
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set())
 
-  const rangeTotal = agents.reduce((sum, a) => sum + (a.rangeTokens ?? a.todayTokens), 0)
+  const rangeTotal =
+    allAgentsTotal ?? agents.reduce((sum, a) => sum + (a.rangeTokens ?? a.todayTokens), 0)
   const anyActive = agents.some((a) => a.status === 'active' || a.status === 'idle')
 
   const switchView = (v: SidebarView): void => {
