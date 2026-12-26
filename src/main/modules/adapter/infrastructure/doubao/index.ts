@@ -13,9 +13,10 @@
 //    - update_section_notify：会话小节名 → 补全缺失的会话标题
 //    - cua_agent_tool_call_delivery（精确工具调用 toolName、toolCallID、conversationId 与时间戳）
 // 3. 采集 %LOCALAPPDATA%/DoubaoWork/User Data/coding/snapshot/**/*.json（历史 Write/Edit 工具与本地项目目录）。
-// 注：豆包工作按「额度点」在云端计费（官方不提供 token 级计量）；新版客户端（2026-12-25 更新后）
-//     已不再把 context_window_usage 落盘到 chat IndexedDB（仅旧 text-picker 缓存等残留可采）。
-//     本适配器严格宁缺毋滥：token 只写实测上下文快照，绝不写入硬编码假 token 或伪造模型名。
+// 注：豆包工作按「额度点」在云端计费（官方不提供 token 级计量）。实测 context_window_usage 由服务端随回复
+//     下发并持久化进 chat / launcher 等 IndexedDB（LevelDB 压缩后旧快照会被丢弃，新回复到来即重新写入，
+//     故必须持续全量扫描这些库、按回复取最大快照）。本适配器严格宁缺毋滥：
+//     token 只写实测上下文快照，绝不写入硬编码假 token 或伪造模型名。
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
